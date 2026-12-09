@@ -1,0 +1,38 @@
+flowchart LR
+    rep(["Sales rep or sales tool<br/>(CRM sidebar, Slack bot, enablement portal)"])
+    docs[("data/docs.json<br/>64 documents")]
+    evalq[("eval/queries.json<br/>21 judged queries")]
+
+    subgraph api["SearchApi (.NET 10)"]
+        direction TB
+        reindex["POST /admin/reindex<br/>chunk 150 words, 30 overlap<br/>copy metadata to every chunk"]
+        search["POST /search<br/>hybrid query + permission<br/>and facet filters"]
+        suggest["GET /suggest<br/>title autocomplete"]
+        evaluate["POST /admin/evaluate<br/>MRR@10, nDCG@5"]
+    end
+
+    subgraph os["OpenSearch (Docker; Amazon OpenSearch Service in production)"]
+        direction TB
+        ingest["Ingest pipeline<br/>text_embedding"]
+        model["ML Commons<br/>all-MiniLM-L6-v2, 384 dims"]
+        alias{{"alias: content"}}
+        index[("index content-yyyyMMdd-…<br/>BM25 text + knn_vector (HNSW)<br/>+ keyword metadata")]
+        pipeline["Search pipeline<br/>min_max normalize,<br/>weighted mean 0.6 / 0.4"]
+    end
+
+    docs --> reindex
+    reindex -- "_bulk chunks<br/>(new index, then alias swap)" --> ingest
+    ingest -- "embed chunk" --> model
+    ingest --> index
+    alias --> index
+
+    rep -- "query + user groups" --> search
+    rep -- "prefix" --> suggest
+    search -- "keyword + neural sub-queries" --> alias
+    index -- "scores of both sub-queries" --> pipeline
+    pipeline -- "results, highlights, facets" --> search
+    search --> rep
+    suggest -- "bool_prefix on title.suggest" --> alias
+
+    evalq --> evaluate
+    evaluate -- "each query: keyword, semantic, hybrid" --> search

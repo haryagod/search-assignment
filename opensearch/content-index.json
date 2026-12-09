@@ -1,0 +1,79 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "index.knn": true,
+    "default_pipeline": "{{ingest_pipeline}}",
+    "analysis": {
+      "filter": {
+        "content_synonyms": {
+          "type": "synonym_graph",
+          "synonyms": [
+            "roi, return on investment",
+            "tco, total cost of ownership",
+            "voc, volatile organic compound, volatile organic compounds",
+            "sds, safety data sheet, msds",
+            "poc, proof of concept, pilot",
+            "qbr, quarterly business review"
+          ]
+        },
+        "english_stemmer": { "type": "stemmer", "language": "english" }
+      },
+      "analyzer": {
+        "content_index": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "english_stemmer"]
+        },
+        "content_search": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "content_synonyms", "english_stemmer"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "doc_id": { "type": "keyword" },
+      "chunk_no": { "type": "integer" },
+      "chunk_count": { "type": "integer" },
+      "chunk_text": { "type": "text", "analyzer": "content_index", "search_analyzer": "content_search" },
+      "embedding_text": { "type": "text", "index": false },
+      "chunk_embedding": {
+        "type": "knn_vector",
+        "dimension": 384,
+        "space_type": "cosinesimil",
+        "method": {
+          "name": "hnsw",
+          "engine": "lucene",
+          "parameters": { "m": 16, "ef_construction": 128 }
+        }
+      },
+      "title": {
+        "type": "text",
+        "analyzer": "content_index",
+        "search_analyzer": "content_search",
+        "fields": {
+          "suggest": { "type": "search_as_you_type" },
+          "raw": { "type": "keyword" }
+        }
+      },
+      "summary": { "type": "text", "analyzer": "content_index", "search_analyzer": "content_search" },
+      "content_type": { "type": "keyword" },
+      "products": { "type": "keyword" },
+      "industries": { "type": "keyword" },
+      "personas": { "type": "keyword" },
+      "sales_stage": { "type": "keyword" },
+      "region": { "type": "keyword" },
+      "language": { "type": "keyword" },
+      "status": { "type": "keyword" },
+      "updated_at": { "type": "date" },
+      "view_count": { "type": "integer" },
+      "share_count": { "type": "integer" },
+      "allowed_groups": { "type": "keyword" },
+      "tags": { "type": "keyword" }
+    }
+  }
+}

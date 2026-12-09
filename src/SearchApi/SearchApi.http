@@ -1,0 +1,83 @@
+@api = http://localhost:5001
+
+### Health: API up, OpenSearch reachable, chunks indexed
+GET {{api}}/health
+
+### Re-index: chunk data/docs.json into a new index and move the "content" alias to it
+POST {{api}}/admin/reindex
+
+### Preview how a document is chunked (nothing is indexed); try ?max_words=80&overlap_words=20
+POST {{api}}/admin/chunks/preview?max_words=80&overlap_words=20
+Content-Type: application/json
+
+{
+  "id": "demo-doc",
+  "title": "Demo playbook",
+  "summary": "A short document to try the chunker.",
+  "body": "First paragraph about finding painting contractors who do repaint work for hotels and property managers, and why painters on site decide what gets used.\n\nSecond paragraph about the first visit: go to a job site, bring two litres of paint, ask about the job and listen for callbacks, slow drying and poor coverage.\n\nThird paragraph about the site trial: agree success criteria, measure coverage with the contractor and take photos at 24 hours and two weeks.",
+  "content_type": "playbook",
+  "products": ["silkhome-interior"],
+  "industries": ["residential"],
+  "personas": ["painting-contractor"],
+  "sales_stage": ["discovery"],
+  "region": "global",
+  "language": "en",
+  "status": "approved",
+  "updated_at": "2026-12-09",
+  "view_count": 0,
+  "share_count": 0,
+  "allowed_groups": ["all-sales"],
+  "tags": ["demo"]
+}
+
+### Search as a sales rep: the 2026 deck ranks above the 2025 one
+POST {{api}}/search
+Content-Type: application/json
+
+{
+  "query": "AquaShield deck",
+  "user": { "groups": ["all-sales"] },
+  "size": 5
+}
+
+### Search as a partner: internal documents and drafts never appear
+POST {{api}}/search
+Content-Type: application/json
+
+{
+  "query": "discount approval pricing",
+  "user": { "groups": ["distributors"] }
+}
+
+### Semantic: finds the price-pushback training with no word in common
+POST {{api}}/search
+Content-Type: application/json
+
+{
+  "query": "customer says we're too expensive",
+  "user": { "groups": ["all-sales"] }
+}
+
+### Autocomplete: every word must match, the last one may be unfinished
+GET {{api}}/suggest?q=aquashield de&groups=all-sales
+
+### Autocomplete as a partner: internal titles are never suggested (compare groups=sales-leadership)
+GET {{api}}/suggest?q=discount&groups=distributors
+
+### Relevance evaluation: MRR@10 and nDCG@5 for keyword, semantic and hybrid, plus a sweep of hybrid weights
+POST {{api}}/admin/evaluate
+
+### The same without the weight sweep
+POST {{api}}/admin/evaluate?sweep_weights=false
+
+### Facet filters (OR within a field, AND across fields) and paging
+POST {{api}}/search
+Content-Type: application/json
+
+{
+  "query": "price objection",
+  "filters": { "content_type": ["training", "playbook"], "products": ["aquashield-exterior"] },
+  "user": { "groups": ["all-sales"] },
+  "page": 1,
+  "size": 5
+}

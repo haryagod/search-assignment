@@ -1,0 +1,14 @@
+{
+  "description": "Normalize BM25 and vector scores (min-max), then weighted mean. Weights are [keyword, vector].",
+  "phase_results_processors": [
+    {
+      "normalization-processor": {
+        "normalization": { "technique": "min_max" },
+        "combination": {
+          "technique": "arithmetic_mean",
+          "parameters": { "weights": [0.6, 0.4] }
+        }
+      }
+    }
+  ]
+}

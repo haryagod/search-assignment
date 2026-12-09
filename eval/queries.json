@@ -1,0 +1,119 @@
+[
+  {
+    "id": "competitor-vantrel-exterior",
+    "query": "how do we beat Vantrel on exterior jobs",
+    "relevant": { "bc-vantrel-aquashield": 2, "cs-hartley-contractors": 1, "tr-objection-loyalty": 1, "int-vantrel-pricing-intel": 1 },
+    "note": "Current battlecard first; the archived 2024 one must not appear."
+  },
+  {
+    "id": "objection-too-expensive",
+    "query": "customer says we're too expensive",
+    "relevant": { "tr-objection-price": 2, "ct-developer-price-negotiation": 1, "tr-negotiation": 1, "op-roi-calculator": 1 },
+    "note": "Paraphrase: the training says 'price pushback' and 'costs more per litre'."
+  },
+  {
+    "id": "roi-exterior",
+    "query": "return on investment of repainting with AquaShield",
+    "relevant": { "op-roi-calculator": 2, "deck-aquashield-2026": 1, "cs-coastal-apartments": 1 },
+    "note": "Synonym: the calculator says ROI."
+  },
+  {
+    "id": "tco-floor",
+    "query": "total cost of ownership of a floor coating",
+    "relevant": { "op-tco-floor": 2, "deck-durafloor": 1, "cs-metro-logistics-warehouse": 1, "bc-vantrel-durafloor": 1 },
+    "note": "Synonym: the comparison sheet says TCO."
+  },
+  {
+    "id": "safety-data-sheet",
+    "query": "where do I find the safety data sheet",
+    "relevant": { "faq-sds": 2 },
+    "note": "Synonym: the FAQ says SDS."
+  },
+  {
+    "id": "voc-tender",
+    "query": "VOC limits for a tender",
+    "relevant": { "faq-voc-compliance": 2, "deck-sustainability": 1 },
+    "note": "Acronym that keyword search matches exactly."
+  },
+  {
+    "id": "latest-aquashield-deck",
+    "query": "latest AquaShield deck",
+    "relevant": { "deck-aquashield-2026": 2, "op-aquashield": 1 },
+    "note": "The 2025 deck is approved but superseded: freshness should put 2026 first."
+  },
+  {
+    "id": "peeling-paint",
+    "query": "paint peeling and blistering on an outside wall",
+    "relevant": { "tr-surface-prep": 2, "op-primeguard": 1, "bc-medley-primer": 1 }
+  },
+  {
+    "id": "litres-for-job",
+    "query": "how many litres of paint does a job need",
+    "relevant": { "faq-coverage-calculations": 2, "ct-contractor-coverage-complaint": 1, "tr-paint-basics": 1 }
+  },
+  {
+    "id": "coverage-complaint",
+    "query": "contractor says the paint covers less than the tin says",
+    "relevant": { "ct-contractor-coverage-complaint": 2, "faq-coverage-calculations": 2 },
+    "note": "Paraphrase of 'coverage is lower than advertised'."
+  },
+  {
+    "id": "hotel-guests",
+    "query": "painting a hotel while guests are still staying",
+    "relevant": { "cs-harbourview-hotel": 2, "pb-hospitality-refresh": 2, "ct-hotel-procurement": 1, "op-silkhome": 1 },
+    "note": "Paraphrase of 'occupied buildings' and 'staying fully open'."
+  },
+  {
+    "id": "hospital-infection-control",
+    "query": "selling paint to hospitals for infection control",
+    "relevant": { "pb-healthcare-facilities": 2, "cs-st-anne-hospital": 2, "ct-hospital-infection-control": 2 }
+  },
+  {
+    "id": "warehouse-downtime",
+    "query": "warehouse floor downtime",
+    "relevant": { "cs-metro-logistics-warehouse": 2, "deck-durafloor": 2, "ct-warehouse-discovery": 1, "op-tco-floor": 1, "bc-vantrel-durafloor": 1, "op-durafloor": 1 }
+  },
+  {
+    "id": "brand-loyalty",
+    "query": "the buyer has always bought from another brand",
+    "relevant": { "tr-objection-loyalty": 2, "cs-hartley-contractors": 1 }
+  },
+  {
+    "id": "pilot-with-painter",
+    "query": "how to run a pilot with a painter",
+    "relevant": { "tr-trial-patch": 2, "pb-contractor-acquisition": 1, "cs-hartley-contractors": 1 },
+    "note": "The documents say 'site trial'; 'pilot' is in the synonym list with POC."
+  },
+  {
+    "id": "bathroom-mould",
+    "query": "mould on bathroom ceilings",
+    "relevant": { "op-silkhome-kitchen-bath": 2, "tr-surface-prep": 1 }
+  },
+  {
+    "id": "housebuilder-specification",
+    "query": "get our products specified by housebuilders",
+    "relevant": { "pb-developer-new-build": 2, "cs-greenfield-housing": 2, "ct-developer-price-negotiation": 1 },
+    "note": "The documents say 'developer' and 'new-build', never 'housebuilder'."
+  },
+  {
+    "id": "new-rep-first-months",
+    "query": "what should I do in my first three months as a new rep",
+    "relevant": { "tr-new-rep-onboarding": 2, "tr-paint-basics": 1 }
+  },
+  {
+    "id": "dealer-margin",
+    "query": "dealer wants a better margin",
+    "relevant": { "ct-dealer-margin": 2, "bc-store-brands": 1, "pb-retail-dealer": 1 },
+    "note": "The internal distributor margin sheet is relevant but sales-leadership only: it must not appear for all-sales."
+  },
+  {
+    "id": "colour-match",
+    "query": "match the colour of a customer's sample",
+    "relevant": { "faq-tinting": 2 }
+  },
+  {
+    "id": "qbr-deck",
+    "query": "QBR deck for a big contractor account",
+    "relevant": { "deck-qbr-template": 2, "pb-key-account-growth": 1 }
+  }
+]
