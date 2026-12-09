@@ -76,25 +76,40 @@ per document (its best chunk), a highlighted snippet and facet counts.
 
 ## Running it
 
-You need Docker Desktop (give it at least 4 GB of memory) and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+You need Docker Desktop (give it at least 4 GB of memory) and the [.NET 10 SDK](https://dotnet.microsoft.com/download)
+(check with `dotnet --version`).
+
+**1. Start OpenSearch** from the repo root:
 
 ```bash
-# start OpenSearch (9200) and Dashboards (5601)
 docker compose up -d
-curl http://localhost:9200
-
-# run the API on http://localhost:5001 (Swagger at /swagger)
-dotnet run --project src/SearchApi
-
-# build the index. The first run registers the embedding model in OpenSearch,
-# which downloads ~90 MB and takes a minute or two. After that it takes under a second.
-curl -X POST http://localhost:5001/admin/reindex
+curl http://localhost:9200      # returns cluster info after ~30 seconds
 ```
 
 If OpenSearch exits complaining about `vm.max_map_count` (Docker Desktop on Windows), run
 `wsl -d docker-desktop sysctl -w vm.max_map_count=262144` and start it again.
 
-Some searches to try:
+**2. Run the API.** From the repo root:
+
+```bash
+dotnet run --project src/SearchApi
+```
+
+It restores packages, builds, and starts on http://localhost:5001. Leave it running and use a second terminal for the
+next steps. Swagger UI is at http://localhost:5001/swagger. Stop it with Ctrl+C.
+
+Or in Visual Studio: open `search-assignment.slnx`
+
+**3. Build the index** (in the second terminal):
+
+```bash
+curl -X POST http://localhost:5001/admin/reindex
+```
+
+The first run registers the embedding model in OpenSearch, which downloads ~90 MB and takes a minute or two. After
+that a re-index takes under a second. `GET http://localhost:5001/health` should now show 92 indexed chunks.
+
+**4. Search.** Some requests to try:
 
 ```bash
 # semantic: finds the call notes and the price objection training
